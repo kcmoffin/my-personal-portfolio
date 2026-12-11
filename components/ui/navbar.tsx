@@ -1,37 +1,52 @@
+"use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { buttonVariants } from "@/components/ui/button";
+import { Code2 } from "lucide-react";
 
-const navLinks = [
+const navItems = [
   { name: "Home", href: "/" },
   { name: "About", href: "/about" },
-  { name: "Hobbies", href: "/hobbies" },
   { name: "Education", href: "/education" },
+  { name: "Hobbies", href: "/hobbies" },
   { name: "Contact", href: "/contact" },
 ];
 
-export default function Navbar() {
+export function Navbar() {
+  const pathname = usePathname();
+
   return (
-    <nav className="sticky top-0 z-50 border-b border-pink-100 bg-white/90 backdrop-blur-md">
-      <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-6 py-4">
-        <Link
-          href="/"
-          className="text-2xl font-bold text-pink-600"
-        >
-          Khiana<span className="text-purple-500">.</span>
+    <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
+      <div className="container mx-auto flex flex-col items-start gap-2 px-4 py-3 md:h-16 md:flex-row md:items-center md:justify-between md:py-0">
+        <Link href="/" className="flex items-center gap-2 font-bold text-xl">
+          <Code2 className="h-6 w-6 text-primary" />
+          <span>Khiana Carranza</span>
         </Link>
 
-        <div className="flex flex-wrap items-center gap-5">
-          {navLinks.map((link) => (
-            <Link
-              key={link.name}
-              href={link.href}
-              className="text-sm font-medium text-gray-700 transition hover:text-pink-600"
-            >
-              {link.name}
-            </Link>
-          ))}
-        </div>
+        <nav
+          aria-label="Main navigation"
+          className="flex w-full items-center gap-1 overflow-x-auto md:w-auto md:gap-2"
+        >
+          {navItems.map((item) => {
+            const isActive = pathname === item.href;
+
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                className={buttonVariants({
+                  variant: isActive ? "default" : "ghost",
+                  size: "sm",
+                })}
+                aria-current={isActive ? "page" : undefined}
+              >
+                {item.name}
+              </Link>
+            );
+          })}
+        </nav>
       </div>
-    </nav>
+    </header>
   );
 }

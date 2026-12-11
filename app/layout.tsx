@@ -1,26 +1,20 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import type { ReactNode } from "react";
+import { Navbar } from "@/components/ui/navbar";
 import "./globals.css";
-import Navbar from "@/components/ui/navbar";
-const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "Carranza Portfolio",
-  description: "My Personal Portfolio",
+  title: "Khiana Carranza | Information Systems Student",
+  description:
+    "Khiana Carranza is a 2nd-year Information Systems student interested in technology and software development.",
 };
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
   return (
     <html lang="en">
-      <body className={`${inter.className} min-h-screen bg-background text-foreground antialiased`}>
-        {/* Render the Navbar here */}
+      <body className="min-h-screen bg-background text-foreground antialiased">
         <Navbar />
-        
-        <main className="container mx-auto px-4 py-8">
+        <main className="container mx-auto max-w-5xl px-4 py-10 sm:px-6 sm:py-14">
           {children}
         </main>
       </body>
