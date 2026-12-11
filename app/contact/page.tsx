@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowUpRight, Phone } from "lucide-react";
+import { ArrowUpRight, Mail, Phone } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 
 export default function Contact() {
@@ -12,13 +12,13 @@ export default function Contact() {
         </p>
       </div>
 
-      <div className="grid gap-4 sm:grid-cols-2">
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         <Card>
           <CardContent className="p-5">
             <a className="flex items-center gap-4" href="tel:+639514277274">
               <Phone aria-hidden="true" className="h-5 w-5 shrink-0 text-primary" />
               <span>
-                <span className="block text-xs font-medium text-muted-foreground">Phone</span>
+                <span className="block text-sm font-medium text-muted-foreground">Phone</span>
                 <span className="font-semibold">0951 427 7274</span>
               </span>
             </a>
@@ -36,11 +36,22 @@ export default function Contact() {
                 GH
               </span>
               <span>
-                <span className="block text-xs font-medium text-muted-foreground">GitHub</span>
+                <span className="block text-sm font-medium text-muted-foreground">GitHub</span>
                 <span className="font-semibold">github.com/kcmoffin</span>
               </span>
               <ArrowUpRight aria-hidden="true" className="ml-auto h-4 w-4 text-muted-foreground" />
             </Link>
+          </CardContent>
+        </Card>
+        <Card>
+          <CardContent className="p-5">
+            <a className="flex items-center gap-4" href="mailto:kmcarranza@gbox.ncf.edu.ph">
+              <Mail aria-hidden="true" className="h-5 w-5 shrink-0 text-primary" />
+              <span>
+                <span className="block text-sm font-medium text-muted-foreground">Email</span>
+                <span className="break-all font-semibold">kmcarranza@gbox.ncf.edu.ph</span>
+              </span>
+            </a>
           </CardContent>
         </Card>
       </div>

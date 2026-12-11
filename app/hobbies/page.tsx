@@ -45,7 +45,7 @@ export default function Hobbies() {
               <CardTitle className="text-lg">{title}</CardTitle>
             </CardHeader>
             <CardContent>
-              <p className="text-sm text-muted-foreground">{description}</p>
+              <p className="text-base leading-relaxed text-muted-foreground">{description}</p>
             </CardContent>
           </Card>
         ))}

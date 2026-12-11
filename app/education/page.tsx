@@ -38,7 +38,7 @@ export default function Education() {
                   <CardDescription>{item.institution}</CardDescription>
                 </div>
               </div>
-              <span className="pl-9 text-sm font-medium text-muted-foreground sm:pl-0">
+              <span className="pl-9 text-base font-medium text-muted-foreground sm:pl-0">
                 {item.period}
               </span>
             </CardHeader>

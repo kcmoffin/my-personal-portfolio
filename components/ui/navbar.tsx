@@ -37,7 +37,7 @@ export function Navbar() {
                 href={item.href}
                 className={buttonVariants({
                   variant: isActive ? "default" : "ghost",
-                  size: "sm",
+                  size: "default",
                 })}
                 aria-current={isActive ? "page" : undefined}
               >

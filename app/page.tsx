@@ -18,12 +18,12 @@ export default function Home() {
         </div>
       </div>
 
-      <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-pink-200 bg-pink-100 px-4 py-2 text-sm font-medium text-pink-800 shadow-sm">
+      <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-pink-200 bg-pink-100 px-4 py-2 text-base font-medium text-pink-800 shadow-sm">
         <Sparkles aria-hidden="true" className="h-4 w-4 text-pink-600" />
         <span>2nd-Year Information Systems Student</span>
       </div>
 
-      <h1 className="mb-4 max-w-3xl text-4xl font-extrabold tracking-tight text-slate-900 sm:text-6xl">
+      <h1 className="mb-4 max-w-3xl font-[family-name:var(--font-intro)] text-4xl tracking-tight text-slate-900 sm:text-6xl">
         你好，<span className="text-pink-600">Khiana</span>
       </h1>
 

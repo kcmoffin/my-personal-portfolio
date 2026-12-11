@@ -64,7 +64,7 @@ export default function About() {
             {skills.map((skill) => (
               <span
                 key={skill}
-                className="rounded-md bg-secondary px-2 py-1 text-sm text-secondary-foreground"
+                className="rounded-md bg-secondary px-2 py-1 text-base text-secondary-foreground"
               >
                 {skill}
               </span>
