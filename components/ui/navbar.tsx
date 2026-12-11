@@ -18,16 +18,16 @@ export function Navbar() {
 
   return (
     <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
-      <div className="container flex h-16 items-center justify-between px-4 mx-auto">
+      <div className="container mx-auto flex flex-col items-start gap-2 px-4 py-3 md:h-16 md:flex-row md:items-center md:justify-between md:py-0">
         <Link
           href="/"
           className="flex items-center gap-2 font-bold text-xl"
         >
           <Code2 className="h-6 w-6 text-primary" />
-          <span>DevPortfolio</span>
+          <span>Khiana Carranza</span>
         </Link>
 
-        <nav className="flex items-center gap-1 sm:gap-2">
+        <nav aria-label="Main navigation" className="flex w-full items-center gap-1 overflow-x-auto md:w-auto md:gap-2">
           {navItems.map((item) => {
             const isActive = pathname === item.href;
 
@@ -39,6 +39,7 @@ export function Navbar() {
                   variant: isActive ? "default" : "ghost",
                   size: "sm",
                 })}
+                aria-current={isActive ? "page" : undefined}
               >
                 {item.name}
               </Link>

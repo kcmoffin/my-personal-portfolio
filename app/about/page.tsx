@@ -4,7 +4,6 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
 
 const skills = [
   "JavaScript / TypeScript",
@@ -15,6 +14,9 @@ const skills = [
   "Git & GitHub",
   "REST APIs & GraphQL",
   "Shadcn UI",
+  "Programming",
+  "Software Development",
+  "Technology and Computer-related Problem Solving",
 ];
 
 export default function About() {
@@ -23,7 +25,7 @@ export default function About() {
       <div>
         <h1 className="text-3xl font-bold tracking-tight">About Me</h1>
         <p className="text-muted-foreground mt-1">
-          A bit about my background, passion, and technical skillset.
+          A little about what I study, what I enjoy, and where I hope to go.
         </p>
       </div>
 
@@ -34,19 +36,20 @@ export default function About() {
 
         <CardContent className="space-y-4 text-muted-foreground leading-relaxed">
           <p>
-            Lorem Ipsum is simply dummy text of the printing and
-            typesetting industry. Lorem Ipsum has been the industry's
-            standard dummy text ever since 1500, when an unknown printer
-            took a galley of type and scrambled it to make a type specimen
-            book.
+            I&apos;m a 2nd-year Information Systems student at Naga College Foundation Inc. I look
+            forward to working in the technology field as a programmer, where my interest in
+            computers and software development shapes my professional journey. I enjoy exploring
+            technology, learning new things, and developing solutions that make tasks easier and
+            more efficient.
           </p>
-
           <p>
-            It is a long established fact that a reader will be distracted
-            by the readable content of a page when looking at its layout.
-            The point of using Lorem Ipsum is that it has a more-or-less
-            normal distribution of letters, as opposed to using 'Content
-            here, content here', making it look like readable English.
+            Beyond technology, I also appreciate entertainment, storytelling, and pop culture. I
+            enjoy following Thai entertainment and keeping up with artists and personalities I
+            admire.
+          </p>
+          <p>
+            I believe in continuous learning, curiosity, and the value of building meaningful
+            connections through both work and personal interests.
           </p>
         </CardContent>
       </Card>
@@ -59,13 +62,12 @@ export default function About() {
         <CardContent>
           <div className="flex flex-wrap gap-2">
             {skills.map((skill) => (
-              <Badge
+              <span
                 key={skill}
-                variant="secondary"
-                className="text-sm px-2 py-1"
+                className="rounded-md bg-secondary px-2 py-1 text-sm text-secondary-foreground"
               >
                 {skill}
-              </Badge>
+              </span>
             ))}
           </div>
         </CardContent>

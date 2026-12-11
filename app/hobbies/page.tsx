@@ -1,96 +1,54 @@
-import {
-  Card,
-  CardContent,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
-import {
-  Camera,
-  Gamepad2,
-  Music,
-  Dumbbell,
-  Plane,
-  BookOpen,
-} from "lucide-react";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { BookOpen, Code2, Clapperboard, Lightbulb, Music } from "lucide-react";
 
-const hobbies = [
+const interests = [
   {
-    title: "Photography",
-    icon: Camera,
-    description:
-      "Capturing street landscapes and urban architecture during evening walks.",
+    title: "Technology and Programming",
+    description: "Exploring technology and learning through programming.",
+    icon: Code2,
   },
   {
-    title: "Gaming",
-    icon: Gamepad2,
-    description: "Enthusiast for strategy and RPG games.",
+    title: "New Ideas and Learning",
+    description: "Staying curious and finding new things to learn.",
+    icon: Lightbulb,
   },
   {
-    title: "Music & Guitar",
+    title: "Asian Entertainment and Pop Culture",
+    description: "Following Thai entertainment, artists, and pop culture.",
+    icon: Clapperboard,
+  },
+  {
+    title: "K-pop",
+    description: "Keeping up with K-pop music and artists.",
     icon: Music,
-    description:
-      "Playing acoustic guitar and exploring indie rock music.",
   },
   {
-    title: "Fitness & Running",
-    icon: Dumbbell,
-    description:
-      "Staying active through regular workout sessions and weekend runs.",
-  },
-  {
-    title: "Travel & Hiking",
-    icon: Plane,
-    description:
-      "Exploring national parks, hiking trails, and new places.",
-  },
-  {
-    title: "Reading",
+    title: "Anime and Manga",
+    description: "Enjoying anime, manga, and their stories.",
     icon: BookOpen,
-    description:
-      "Fascinated by tech history and sci-fi novels.",
   },
 ];
 
 export default function Hobbies() {
   return (
-    <div className="space-y-8 max-w-4xl mx-auto">
+    <div className="mx-auto max-w-4xl space-y-8">
       <div>
-        <h1 className="text-3xl font-bold tracking-tight">
-          Hobbies & Interests
-        </h1>
-        <p className="text-muted-foreground mt-1">
-          A few things I enjoy doing outside of coding.
-        </p>
+        <h1 className="text-3xl font-bold tracking-tight">Hobbies &amp; Interests</h1>
+        <p className="mt-1 text-muted-foreground">A few things I enjoy exploring in my free time.</p>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        {hobbies.map((hobby) => {
-          const Icon = hobby.icon;
-
-          return (
-            <Card
-              key={hobby.title}
-              className="hover:shadow-md transition-shadow"
-            >
-              <CardHeader>
-                <div className="flex items-center gap-3">
-                  <div className="p-2.5 bg-primary/10 rounded-lg text-primary">
-                    <Icon className="h-5 w-5" />
-                  </div>
-                  <CardTitle className="text-lg">
-                    {hobby.title}
-                  </CardTitle>
-                </div>
-              </CardHeader>
-
-              <CardContent>
-                <p className="text-sm text-muted-foreground">
-                  {hobby.description}
-                </p>
-              </CardContent>
-            </Card>
-          );
-        })}
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {interests.map(({ title, description, icon: Icon }) => (
+          <Card key={title} className="transition-shadow hover:shadow-md">
+            <CardHeader className="flex-row items-center gap-3">
+              <Icon aria-hidden="true" className="h-5 w-5 shrink-0 text-primary" />
+              <CardTitle className="text-lg">{title}</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <p className="text-sm text-muted-foreground">{description}</p>
+            </CardContent>
+          </Card>
+        ))}
       </div>
     </div>
   );
